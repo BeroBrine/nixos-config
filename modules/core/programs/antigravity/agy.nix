@@ -11,7 +11,7 @@
 
   environment.systemPackages = [
     # 1. The CLI tool (provides the 'agy' command)
-    agy-nix.packages.${pkgs.system}.google-antigravity-cli
+    agy-nix.packages.${pkgs.stdenv.hostPlatform.system}.google-antigravity-cli
 
     # 2. The Base App (Agent Orchestration) — optional
     # antigravity-nix.packages.${pkgs.system}.default

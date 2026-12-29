@@ -63,7 +63,6 @@ with lib;
         };
 
         backlight = {
-          device = "intel_backlight";
           format = "{icon} {percent}%";
           format-icons = [
             "󰃞"

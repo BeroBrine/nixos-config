@@ -4,11 +4,6 @@
     bluetooth.enable = true;
     # pulseaudio.enable = true;
     bluetooth.powerOnBoot = false;
-    i2c.enable = false;
-
-    asahi = {
-      peripheralFirmwareDirectory = ./firmware;
-    };
-
+    i2c.enable = true;
   };
 }

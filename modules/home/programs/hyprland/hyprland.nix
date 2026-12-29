@@ -215,12 +215,10 @@ in
     };
 
     extraConfig = "
-      # 1. TOP MONITOR: External Display anchored at absolute origin (0,0)
-      monitor = DP-1, 1920x1080@100, 0x0, 1
-
-      # 2. BOTTOM MONITOR: MacBook Air screen pushed down by the 1080 logical pixels of the display above it
-      monitor = eDP-1, 2560x1664@60, 0x1080, 1.333333
-      monitor = eDP-1, addreserved, 40, 0, 0, 0
+      # Laptop internal display (1920x1080)
+      monitor = eDP-1, preferred, auto, 1
+      # External displays (auto-positioned at preferred resolution/refresh rate)
+      monitor = , preferred, auto, 1
 
       ${
             extraMonitorSettings

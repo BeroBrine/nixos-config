@@ -56,10 +56,7 @@
     gnome.gnome-keyring.enable = true;
     upower.enable = true;
 
-    # this one works on asahi
     power-profiles-daemon.enable = true;
-
-    # auto cpufreq does not work on asahi due to underlying hardware issue
 
     smartd = {
       enable = true;
@@ -70,9 +67,8 @@
       # I2C permissions for user access (e.g., for ddcutil or light)
       KERNEL=="i2c-[0-9]*", GROUP="i2c", MODE="0660"
 
-      # Battery charge control for Apple Silicon (macsmc)
-      # Sets the charge limit to 90% and start threshold to 80% to preserve battery health
-      SUBSYSTEM=="power_supply", KERNEL=="macsmc-battery", ATTR{charge_control_end_threshold}="90", ATTR{charge_control_start_threshold}="80"
+      # Optional: Lenovo Legion battery conservation mode (caps charge at ~60%)
+      # SUBSYSTEM=="power_supply", KERNEL=="BAT0", ATTR{charge_types}="Long_Life"
     '';
   };
 

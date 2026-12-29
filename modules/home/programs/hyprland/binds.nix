@@ -13,7 +13,7 @@ let
     ACTIVE_MONITOR=$(${pkgs.hyprland}/bin/hyprctl -j activeworkspace | ${pkgs.jq}/bin/jq -r '.monitor')
 
     if [ "$ACTIVE_MONITOR" = "eDP-1" ]; then
-      # Focused on MacBook Screen -> DSI Backlight Controller
+      # Focused on internal laptop screen -> Backlight controller
       if [ "$1" = "up" ]; then
         ${pkgs.brightnessctl}/bin/brightnessctl set 5%+
       else
@@ -46,8 +46,8 @@ in
       "$modifier SHIFT,S,exec,noctalia msg screenshot-region"
       "$modifier SHIFT,E,exec,noctalia msg panel-toggle emoji"
 
-      "$modifier SHIFT,down,exec,brightnessctl --device='kbd_backlight' set 10%-"
-      "$modifier SHIFT,up,exec,brightnessctl --device='kbd_backlight' set 10%+"
+      "$modifier SHIFT,down,exec,brightnessctl --device='platform::kbd_backlight' set 10%-"
+      "$modifier SHIFT,up,exec,brightnessctl --device='platform::kbd_backlight' set 10%+"
 
       # Apps
       "$modifier,Return,exec,uwsm app -- ${terminal}"

@@ -1,4 +1,7 @@
-# to /etc/nixos/configuration.nix instead.
+# Hardware configuration for Lenovo Legion 5 15IMH6 (82NL).
+# After partitioning and mounting your target root/boot partitions at /mnt,
+# regenerate this file (or update the UUIDs below) with:
+#   nixos-generate-config --root /mnt --show-hardware-config
 {
   config,
   lib,
@@ -12,22 +15,27 @@
     (modulesPath + "/installer/scan/not-detected.nix")
   ];
 
-  boot.initrd.availableKernelModules = [ "usb_storage" ];
-  boot.initrd.kernelModules = [ ];
-  boot.kernelModules = [
-    "kexec"
-    "i2c-dev"
-    "typec_displayport"
+  boot.initrd.availableKernelModules = [
+    "xhci_pci"
+    "ahci"
+    "nvme"
+    "usbhid"
+    "usb_storage"
+    "sd_mod"
   ];
+  boot.initrd.kernelModules = [ ];
+  boot.kernelModules = [ "kvm-intel" ];
   boot.extraModulePackages = [ ];
 
+  # TODO: Replace these placeholder UUIDs with your actual target partitions
+  # (or overwrite this file from `nixos-generate-config --root /mnt --show-hardware-config`).
   fileSystems."/" = {
-    device = "/dev/disk/by-uuid/e7a711b6-244e-4ff8-9233-8b517186c9d7";
+    device = "/dev/disk/by-uuid/REPLACE-WITH-ROOT-UUID";
     fsType = "ext4";
   };
 
   fileSystems."/boot" = {
-    device = "/dev/disk/by-uuid/C1F5-1B1A";
+    device = "/dev/disk/by-uuid/REPLACE-WITH-BOOT-UUID";
     fsType = "vfat";
     options = [
       "fmask=0022"
@@ -37,5 +45,8 @@
 
   swapDevices = [ ];
 
-  nixpkgs.hostPlatform = lib.mkDefault "aarch64-linux";
+  networking.useDHCP = lib.mkDefault true;
+
+  nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
 }

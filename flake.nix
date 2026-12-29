@@ -37,7 +37,7 @@
       ...
     }@inputs:
     let
-      system = "aarch64-linux";
+      system = "x86_64-linux";
       hostname = "nixos";
       username = "abhishek";
       pkgs = nixpkgs.legacyPackages.${system};
