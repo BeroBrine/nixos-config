@@ -1,436 +1,462 @@
 _: {
-  wayland.windowManager.hyprland = {
-    extraConfig = ''
+  wayland.windowManager.hyprland.settings = {
+    window_rule = [
       # Set float and centering for dialog boxes
-      rule = float(true), match:modal:1
-      rule = center(true), match:modal:1
-
-      windowrule {
-        name = Resolve
-        match:class = ^(\bresolve\b)$
-        match:xwayland = 1
-        no_blur = on
+      {
+        name = "modal-dialogs";
+        match.modal = true;
+        float = true;
+        center = true;
       }
 
-      windowrule {
-        name = Thunar
-        match:class = ^([Tt]hunar|org.gnome.Nautilus|[Pp]cmanfm-qt)$
-        tag = +file-manager
+      {
+        name = "Resolve";
+        match = {
+          class = "^(\\bresolve\\b)$";
+          xwayland = true;
+        };
+        no_blur = true;
       }
 
-      windowrule {
-        name = Terminals
-        match:class = ^(com.mitchellh.ghostty|org.wezfurlong.wezterm|Alacritty|kitty|kitty-dropterm|dropterminal)$
-        tag = +terminal
+      {
+        name = "Thunar";
+        match.class = "^([Tt]hunar|org.gnome.Nautilus|[Pp]cmanfm-qt)$";
+        tag = "+file-manager";
       }
 
-      windowrule {
-        name = Brave-browser
-        match:class = ^(Brave-browser(-beta|-dev|-unstable)?)$
-        tag = +browser
+      {
+        name = "Terminals";
+        match.class = "^(com.mitchellh.ghostty|org.wezfurlong.wezterm|Alacritty|kitty|kitty-dropterm|dropterminal)$";
+        tag = "+terminal";
       }
 
-      windowrule {
-        name = Firefox
-        match:class = ^([Ff]irefox|org.mozilla.firefox|[Ff]irefox-esr)$
-        tag = +browser
+      {
+        name = "Brave-browser";
+        match.class = "^(Brave-browser(-beta|-dev|-unstable)?)$";
+        tag = "+browser";
       }
 
-      windowrule {
-        name = Google-chrome
-        match:class = ^([Gg]oogle-chrome(-beta|-dev|-unstable)?)$
-        tag = +browser
+      {
+        name = "Firefox";
+        match.class = "^([Ff]irefox|org.mozilla.firefox|[Ff]irefox-esr)$";
+        tag = "+browser";
       }
 
-      windowrule {
-        name = Thorium-browser
-        match:class = ^([Tt]horium-browser|[Cc]achy-browser)$
-        tag = +browser
+      {
+        name = "Google-chrome";
+        match.class = "^([Gg]oogle-chrome(-beta|-dev|-unstable)?)$";
+        tag = "+browser";
       }
 
-      windowrule {
-        name = vscodium
-        match:class = ^(codium|codium-url-handler|VSCodium)$
-        tag = +projects
+      {
+        name = "Thorium-browser";
+        match.class = "^([Tt]horium-browser|[Cc]achy-browser)$";
+        tag = "+browser";
       }
 
-      windowrule {
-        name = vscode
-        match:class = ^(VSCode|code-url-handler)$
-        tag = +projects
+      {
+        name = "vscodium";
+        match.class = "^(codium|codium-url-handler|VSCodium)$";
+        tag = "+projects";
       }
 
-      windowrule {
-        name = Discord
-        match:class = ^([Dd]iscord|[Ww]ebCord|[Vv]esktop)$
-        tag = +im
+      {
+        name = "vscode";
+        match.class = "^(VSCode|code-url-handler)$";
+        tag = "+projects";
       }
 
-      windowrule {
-        name = Ferdium
-        match:class = ^([Ff]erdium)$
-        center = on
-        float = on
-        size = 60% = 70%
-        tag = +im
+      {
+        name = "Discord";
+        match.class = "^([Dd]iscord|[Ww]ebCord|[Vv]esktop)$";
+        tag = "+im";
       }
 
-      windowrule {
-        name = Whatsapp
-        match:class = ^([Ww]hatsapp-for-linux)$
-        tag = +im
+      {
+        name = "Ferdium";
+        match.class = "^([Ff]erdium)$";
+        center = true;
+        float = true;
+        size = "60% 70%";
+        tag = "+im";
       }
 
-      windowrule {
-        name = Telegram-desktop
-        match:class = ^(org.telegram.desktop|io.github.tdesktop_x64.TDesktop)$
-        tag = +im
+      {
+        name = "Whatsapp";
+        match.class = "^([Ww]hatsapp-for-linux)$";
+        tag = "+im";
       }
 
-      windowrule {
-        name = teams-for-linux
-        match:class = ^(teams-for-linux)$
-        tag = +im
+      {
+        name = "Telegram-desktop";
+        match.class = "^(org.telegram.desktop|io.github.tdesktop_x64.TDesktop)$";
+        tag = "+im";
       }
 
-      windowrule {
-        name = gamescope
-        match:class = ^(gamescope)$
-        tag = +games
+      {
+        name = "teams-for-linux";
+        match.class = "^(teams-for-linux)$";
+        tag = "+im";
       }
 
-      windowrule {
-        name = steam-app
-        match:class = ^(steam_app\d+)$
-        tag = +games
+      {
+        name = "gamescope";
+        match.class = "^(gamescope)$";
+        tag = "+games";
       }
 
-      windowrule {
-        name = Steam
-        match:class = ^([Ss]team)$
-        tag = +gamestore
+      {
+        name = "steam-app";
+        match.class = "^(steam_app\\d+)$";
+        tag = "+games";
       }
 
-      windowrule {
-        name = Lutris
-        match:title = ^([Ll]utris)$
-        tag = +gamestore
+      {
+        name = "Steam";
+        match.class = "^([Ss]team)$";
+        tag = "+gamestore";
       }
 
-      windowrule {
-        name = heroicgameslauncher
-        match:class = ^(com.heroicgameslauncher.hgl)$
-        tag = +gamestore
+      {
+        name = "Lutris";
+        match.title = "^([Ll]utris)$";
+        tag = "+gamestore";
       }
 
-      windowrule {
-        name = gnome-disks
-        match:class = ^(gnome-disks|wihotspot(-gui)?)$
-        tag = +settings
+      {
+        name = "heroicgameslauncher";
+        match.class = "^(com.heroicgameslauncher.hgl)$";
+        tag = "+gamestore";
       }
 
-      windowrule {
-        name = rofi
-        match:class = ^([Rr]ofi)$
-        tag = +settings
-        no_blur = off
+      {
+        name = "gnome-disks";
+        match.class = "^(gnome-disks|wihotspot(-gui)?)$";
+        tag = "+settings";
       }
 
-      windowrule {
-        name = FileRoller
-        match:class = ^(file-roller|org.gnome.FileRoller)$
-        tag = +settings
+      {
+        name = "rofi";
+        match.class = "^([Rr]ofi)$";
+        tag = "+settings";
+        no_blur = false;
       }
 
-      windowrule {
-        name = NetworkManger
-        match:class = ^(nm-applet|nm-connection-editor|blueman-manager)$
-        tag = +settings
+      {
+        name = "FileRoller";
+        match.class = "^(file-roller|org.gnome.FileRoller)$";
+        tag = "+settings";
       }
 
-      windowrule {
-        name = PlusAudio
-        match:class = ^(pavucontrol|org.pulseaudio.pavucontrol|com.saivert.pwvucontrol)$
-        center = on
-        tag = +settings
-        no_blur = off
+      {
+        name = "NetworkManger";
+        match.class = "^(nm-applet|nm-connection-editor|blueman-manager)$";
+        tag = "+settings";
       }
 
-      windowrule {
-        name = nwg-look
-        match:class = ^(nwg-look|qt5ct|qt6ct|[Yy]ad)$
-        tag = +settings
+      {
+        name = "PlusAudio";
+        match.class = "^(pavucontrol|org.pulseaudio.pavucontrol|com.saivert.pwvucontrol)$";
+        center = true;
+        tag = "+settings";
+        no_blur = false;
       }
 
-      windowrule {
-        name = xdg-desktop-portal-gtk
-        match:class = (xdg-desktop-portal-gtk)
-        tag = +settings
+      {
+        name = "nwg-look";
+        match.class = "^(nwg-look|qt5ct|qt6ct|[Yy]ad)$";
+        tag = "+settings";
       }
 
-      windowrule {
-        name = blueman
-        match:class = (.blueman-manager-wrapped)
-        tag = +settings
+      {
+        name = "xdg-desktop-portal-gtk";
+        match.class = "(xdg-desktop-portal-gtk)";
+        tag = "+settings";
       }
 
-      windowrule {
-        name = nwg-displays
-        match:class = (nwg-displays)
-        tag = +settings
+      {
+        name = "blueman";
+        match.class = "(.blueman-manager-wrapped)";
+        tag = "+settings";
       }
 
-      windowrule {
-        name = Picture-in-Picture
-        match:title = ^(Picture-in-Picture)$
-        float = on
-        move = 72% = 7%
-        opacity = 0.95 = 0.75
-        pin = 0
-        keep_aspect_ratio = on
+      {
+        name = "nwg-displays";
+        match.class = "(nwg-displays)";
+        tag = "+settings";
       }
 
-      windowrule {
-        name = ThunarFileMgr
-        match:class = ([Tt]hunar)
-        match:title = negative:(.*[Tt]hunar.*)
-        center = on
-        float = on
+      {
+        name = "Picture-in-Picture";
+        match.title = "^(Picture-in-Picture)$";
+        float = true;
+        move = "72% 7%";
+        opacity = "0.95 0.75";
+        pin = false;
+        keep_aspect_ratio = true;
       }
 
-      windowrule {
-        name = Authentication-Required
-        match:title = ^(Authentication Required)$
-        center = on
-        float = on
+      {
+        name = "ThunarFileMgr";
+        match = {
+          class = "([Tt]hunar)";
+          title = "negative:(.*[Tt]hunar.*)";
+        };
+        center = true;
+        float = true;
       }
 
-      windowrule {
-        name = IdleInhibit-fullscreen-1
-        match:class = ^(*)$
-        idle_inhibit = fullscreen
+      {
+        name = "Authentication-Required";
+        match.title = "^(Authentication Required)$";
+        center = true;
+        float = true;
       }
 
-      windowrule {
-        name = IdleInhibit-fullscreen-2
-        match:title = ^(*)$
-        idle_inhibit = fullscreen
+      {
+        name = "IdleInhibit-fullscreen-1";
+        match.class = ".*";
+        idle_inhibit = "fullscreen";
       }
 
-      windowrule {
-        name = IdleInhibit-fullscreen-3
-        match:fullscreen = 1
-        idle_inhibit = fullscreen
+      {
+        name = "IdleInhibit-fullscreen-2";
+        match.title = ".*";
+        idle_inhibit = "fullscreen";
       }
 
-      windowrule {
-        name = Settings-Tag
-        match:tag = settings*
-        float = on
-        opacity = 0.8 = 0.7
-        size = 70% = 70%
-        no_blur = off
+      {
+        name = "IdleInhibit-fullscreen-3";
+        match.fullscreen = true;
+        idle_inhibit = "fullscreen";
       }
 
-      windowrule {
-        name = WayPaper
-        match:class = ^([Ww]aypaper)$
-        float = on
-        no_blur = off
+      {
+        name = "Settings-Tag";
+        match.tag = "settings*";
+        float = true;
+        opacity = "0.8 0.7";
+        size = "70% 70%";
+        no_blur = false;
       }
 
-      windowrule {
-        name = mpv-or-clapper
-        match:class = ^(mpv|com.github.rafostar.Clapper)$
-        float = on
+      {
+        name = "WayPaper";
+        match.class = "^([Ww]aypaper)$";
+        float = true;
+        no_blur = false;
       }
 
-      windowrule {
-        name = codium-url-handler
-        match:class = (codium|codium-url-handler|VSCodium)
-        match:title = negative:(.*codium.*|.*VSCodium.*)
-        float = on
+      {
+        name = "mpv-or-clapper";
+        match.class = "^(mpv|com.github.rafostar.Clapper)$";
+        float = true;
       }
 
-      windowrule {
-        name = heroicgameslauncher-1
-        match:class = ^(com.heroicgameslauncher.hgl)$
-        match:title = negative:(Heroic Games Launcher)
-        float = on
+      {
+        name = "codium-url-handler";
+        match = {
+          class = "(codium|codium-url-handler|VSCodium)";
+          title = "negative:(.*codium.*|.*VSCodium.*)";
+        };
+        float = true;
       }
 
-      windowrule {
-        name = Steam
-        match:class = ^([Ss]team)$
-        match:title = negative:^([Ss]team)$
-        float = on
+      {
+        name = "heroicgameslauncher-1";
+        match = {
+          class = "^(com.heroicgameslauncher.hgl)$";
+          title = "negative:(Heroic Games Launcher)";
+        };
+        float = true;
       }
 
-      windowrule {
-        name = Add-Folder
-        match:initial_title = (Add Folder to Workspace)
-        float = on
-        size = 70% = 60%
+      {
+        name = "Steam-floating";
+        match = {
+          class = "^([Ss]team)$";
+          title = "negative:^([Ss]team)$";
+        };
+        float = true;
       }
 
-      windowrule {
-        name = Open-File
-        match:initial_title = (Open Files)
-        float = on
-        size = 70% = 60%
+      {
+        name = "Add-Folder";
+        match.initial_title = "(Add Folder to Workspace)";
+        float = true;
+        size = "70% 60%";
       }
 
-      windowrule {
-        name = Wants-to-Save
-        match:initial_title = (wants to save)
-        float = on
+      {
+        name = "Open-File";
+        match.initial_title = "(Open Files)";
+        float = true;
+        size = "70% 60%";
       }
 
-      windowrule {
-        name = Browsers
-        match:tag = browser*
-        opacity = 1.0 = 1.0
+      {
+        name = "Wants-to-Save";
+        match.initial_title = "(wants to save)";
+        float = true;
       }
 
-      windowrule {
-        name = Projects
-        match:tag = projects*
-        opacity = 0.9 = 0.8
+      {
+        name = "Browsers";
+        match.tag = "browser*";
+        opacity = "1.0 1.0";
       }
 
-      windowrule {
-        name = Instant-Messaging
-        match:tag = im*
-        opacity = 0.94 = 0.86
+      {
+        name = "Projects";
+        match.tag = "projects*";
+        opacity = "0.9 0.8";
       }
 
-      windowrule {
-        name = File-Managers
-        match:tag = file-manager*
-        opacity = 0.9 = 0.8
+      {
+        name = "Instant-Messaging";
+        match.tag = "im*";
+        opacity = "0.94 0.86";
       }
 
-      windowrule {
-        name = Terminals-opacity
-        match:tag = terminal*
-        opacity = 0.8 = 0.7
-        no_blur = off
+      {
+        name = "File-Managers";
+        match.tag = "file-manager*";
+        opacity = "0.9 0.8";
       }
 
-      windowrule {
-        name = windowrule-77
-        match:class = ^(gedit|org.gnome.TextEditor|mousepad)$
-        opacity = 0.8 = 0.7
+      {
+        name = "Terminals-opacity";
+        match.tag = "terminal*";
+        opacity = "0.8 0.7";
+        no_blur = false;
       }
 
-      windowrule {
-        name = windowrule-78
-        match:class = ^(seahorse)$
-        opacity = 0.9 = 0.8
+      {
+        name = "windowrule-77";
+        match.class = "^(gedit|org.gnome.TextEditor|mousepad)$";
+        opacity = "0.8 0.7";
       }
 
-      windowrule {
-        name = windowrule-79
-        match:tag = games*
-        no_blur = on
+      {
+        name = "windowrule-78";
+        match.class = "^(seahorse)$";
+        opacity = "0.9 0.8";
       }
 
-      windowrule {
-        name = windowrule-80
-        match:tag = games*
-        fullscreen = on
+      {
+        name = "windowrule-79";
+        match.tag = "games*";
+        no_blur = true;
       }
 
-      windowrule {
-        name = qs-keybinds
-        match:title = ^(Hyprland Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration)$
-        float = on
-        center = on
-        size = 55% = 66%
+      {
+        name = "windowrule-80";
+        match.tag = "games*";
+        fullscreen = true;
       }
 
-      windowrule {
-        name = qs-cheatsheets
-        match:title = ^(Cheatsheets Viewer)$
-        float = on
-        center = on
-        size = 65% = 60%
+      {
+        name = "qs-keybinds";
+        match.title = "^(Hyprland Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration)$";
+        float = true;
+        center = true;
+        size = "55% 66%";
       }
 
-      windowrule {
-        name = qs-extended-viewers
-        match:title = ^(Hyprland Keybinds|Niri Keybinds|BSPWM Keybinds|i3 Keybinds|Sway Keybinds|DWM Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration|Cheatsheets Viewer|Documentation Viewer)$
-        float = on
-        center = on
-        size = 55% = 66%
+      {
+        name = "qs-cheatsheets";
+        match.title = "^(Cheatsheets Viewer)$";
+        float = true;
+        center = true;
+        size = "65% 60%";
       }
 
-      windowrule {
-        name = QS-Wallpapers
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Wallpapers)$
-        border_size = 0
-        float = on
-        no_blur = on
-        no_shadow = on
-        rounding = 12
+      {
+        name = "qs-extended-viewers";
+        match.title = "^(Hyprland Keybinds|Niri Keybinds|BSPWM Keybinds|i3 Keybinds|Sway Keybinds|DWM Keybinds|Emacs Leader Keybinds|Kitty Configuration|WezTerm Configuration|Ghostty Configuration|Yazi Configuration|Cheatsheets Viewer|Documentation Viewer)$";
+        float = true;
+        center = true;
+        size = "55% 66%";
       }
 
-      windowrule {
-        name = QA-Video-Wallpapers
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Video Wallpapers)$
-        border_size = 0
-        center = on
-        float = on
-        no_blur = on
-        no_shadow = on
-        rounding = 12
+      {
+        name = "QS-Wallpapers";
+        match = {
+          class = "^(org\\.qt-project\\.qml)$";
+          title = "^(Wallpapers)$";
+        };
+        border_size = 0;
+        float = true;
+        no_blur = true;
+        no_shadow = true;
+        rounding = 12;
       }
 
-      windowrule {
-        name = QS-wlogout
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(qs-wlogout)$
-        border_size = 0
-        center = on
-        float = on
-        opacity = 1.0 = 1.0
-        rounding = 20
+      {
+        name = "QA-Video-Wallpapers";
+        match = {
+          class = "^(org\\.qt-project\\.qml)$";
+          title = "^(Video Wallpapers)$";
+        };
+        border_size = 0;
+        center = true;
+        float = true;
+        no_blur = true;
+        no_shadow = true;
+        rounding = 12;
       }
 
-      windowrule {
-        name = QA-Panels
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Panels)$
-        center = on
-        float = on
-        no_blur = on
-        no_shadow = on
-        rounding = 12
+      {
+        name = "QS-wlogout";
+        match = {
+          class = "^(org\\.qt-project\\.qml)$";
+          title = "^(qs-wlogout)$";
+        };
+        border_size = 0;
+        center = true;
+        float = true;
+        opacity = "1.0 1.0";
+        rounding = 20;
       }
 
-      windowrule {
-        name = QS-Cheatsheets
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Cheatsheets Viewer)$
-        border_size = 0
-        center = on
-        float = on
-        no_shadow = on
-        rounding = 12
+      {
+        name = "QA-Panels";
+        match = {
+          class = "^(org\\.qt-project\\.qml)$";
+          title = "^(Panels)$";
+        };
+        center = true;
+        float = true;
+        no_blur = true;
+        no_shadow = true;
+        rounding = 12;
       }
 
-      windowrule {
-        name = QS-Documentation-Viewer
-        match:class = ^(org\.qt-project\.qml)$
-        match:title = ^(Documentation Viewer)$
-        border_size = 0
-        center = on
-        float = on
-        no_shadow = on
-        rounding = 12
+      {
+        name = "QS-Cheatsheets";
+        match = {
+          class = "^(org\\.qt-project\\.qml)$";
+          title = "^(Cheatsheets Viewer)$";
+        };
+        border_size = 0;
+        center = true;
+        float = true;
+        no_shadow = true;
+        rounding = 12;
       }
-    '';
+
+      {
+        name = "QS-Documentation-Viewer";
+        match = {
+          class = "^(org\\.qt-project\\.qml)$";
+          title = "^(Documentation Viewer)$";
+        };
+        border_size = 0;
+        center = true;
+        float = true;
+        no_shadow = true;
+        rounding = 12;
+      }
+    ];
   };
 }

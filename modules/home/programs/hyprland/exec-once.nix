@@ -1,4 +1,4 @@
-{ hostname, ... }:
+{ hostname, lib, ... }:
 let
   vars = import ../../../../hosts/${hostname}/variables.nix;
   # barChoice = vars.barChoice or "waybar";
@@ -25,19 +25,31 @@ let
       ]
     else
       [ ];
+
+  startupCommands = [
+    "wl-paste --type text --watch cliphist store" # Saves text
+    "wl-paste --type image --watch cliphist store" # Saves images
+    "dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+    "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
+    "systemctl --user start hyprpolkitagent"
+    "qs -c overview" # Start quickshell-overview daemon
+    "hyprland-change-layout init"
+  ]
+  ++ noctaliaExec
+  ++ waybarExec;
 in
 {
   wayland.windowManager.hyprland.settings = {
-    exec-once = [
-      "wl-paste --type text --watch cliphist store" # Saves text
-      "wl-paste --type image --watch cliphist store" # Saves images
-      "dbus-update-activation-environment --all --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-      "systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP"
-      "systemctl --user start hyprpolkitagent"
-      "qs -c overview" # Start quickshell-overview daemon
-      "hyprland-change-layout init"
-    ]
-    ++ noctaliaExec
-    ++ waybarExec;
+    on = [
+      {
+        _args = [
+          "hyprland.start"
+          (lib.generators.mkLuaInline ''
+            function()
+            ${lib.concatMapStrings (cmd: "  hl.exec_cmd(${lib.generators.toLua { } cmd})\n") startupCommands}end
+          '')
+        ];
+      }
+    ];
   };
 }

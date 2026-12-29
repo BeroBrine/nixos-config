@@ -49,8 +49,8 @@
     rustup
     rustc
     cargo
+    gh
     ##
-    tailscale
   ];
 
 }
