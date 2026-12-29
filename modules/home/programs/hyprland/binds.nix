@@ -115,15 +115,16 @@ in
       (bindMod "G" (execCmd "uwsm app -- gimp"))
       (bindMod "T" (execCmd "pypr toggle term"))
       (bindMod "M" (execCmd "pavucontrol"))
-      (bindMod "W" (execCmd "switch-wallpaper"))
+      (bindMod "W" (execCmd "noctalia msg panel-toggle wallpaper"))
 
       # Window Management
       (bindMod "Q" "hl.dsp.window.close()")
       (bindMod "P" "hl.dsp.window.pseudo()")
       (bindMod "V" (execCmd "cliphist list | rofi -dmenu | cliphist decode | wl-copy"))
       (bindMod "SHIFT + I" ''hl.dsp.layout("togglesplit")'')
-      (bindMod "F" ''hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" })'')
-      (bindMod "SHIFT + F" ''hl.dsp.window.float({ action = "toggle" })'')
+      (bindMod "F" ''hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" })'')
+      (bindMod "SHIFT + F" ''hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" })'')
+      (bindMod "CONTROL + F" ''hl.dsp.window.float({ action = "toggle" })'')
       (bindMod "${secondaryMod} + F" toggleAllFloatFn)
       (bindMod "SHIFT + C" "hl.dsp.exit()")
 

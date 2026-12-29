@@ -31,7 +31,7 @@ in
       # (mkEnv "AQ_DRM_DEVICES" "/dev/dri/card0:/dev/dri/card1:/dev/dri/card2")
       (mkEnv "GDK_SCALE" "1")
       (mkEnv "QT_SCALE_FACTOR" "1")
-      (mkEnv "EDITOR" "nvim")
+      (mkEnv "EDITOR" "vim")
       # Set terminal and xdg_terminal_emulator to kitty
       # To provent yazi from starting xterm when run from rofi menu
       # You can set to your preferred terminal if you like

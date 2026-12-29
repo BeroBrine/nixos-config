@@ -1,6 +1,13 @@
 _: {
   wayland.windowManager.hyprland.settings = {
     window_rule = [
+      # Ignore maximize requests from all apps (matches Hyprland's default config)
+      {
+        name = "suppress-maximize-events";
+        match.class = ".*";
+        suppress_event = "maximize";
+      }
+
       # Set float and centering for dialog boxes
       {
         name = "modal-dialogs";

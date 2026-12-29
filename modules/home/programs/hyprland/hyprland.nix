@@ -83,14 +83,21 @@ in
           # Laptop internal display (1920x1080)
           output = "eDP-1";
           mode = "preferred";
-          position = "auto";
+          position = "0x0";
           scale = 1;
         }
         {
-          # External displays (auto-positioned at preferred resolution/refresh rate)
+          # External display (1920x1080) positioned directly above the laptop
+          output = "DP-1";
+          mode = "preferred";
+          position = "0x-1080";
+          scale = 1;
+        }
+        {
+          # Other external displays (centered above existing monitors)
           output = "";
           mode = "preferred";
-          position = "auto";
+          position = "auto-center-up";
           scale = 1;
         }
       ];
